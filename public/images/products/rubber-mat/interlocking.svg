@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Interlocking Mat placeholder">
+  <defs>
+    <linearGradient id="grad-31" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12141a" />
+      <stop offset="100%" stop-color="#1d2029" />
+    </linearGradient>
+    <pattern id="stripes-31" width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="transparent" />
+      <line x1="0" y1="0" x2="0" y2="24" stroke="#ffffff" stroke-opacity="0.03" stroke-width="10" />
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#grad-31)" />
+  <rect width="600" height="600" fill="url(#stripes-31)" />
+  <g transform="translate(150, 130)">
+    <g stroke="#ff5a1f" stroke-opacity="0.9" stroke-width="8" fill="none">
+        <rect x="70" y="100" width="160" height="100" rx="10" />
+        <line x1="103" y1="100" x2="103" y2="200" />
+        <line x1="136" y1="100" x2="136" y2="200" />
+        <line x1="169" y1="100" x2="169" y2="200" />
+        <line x1="202" y1="100" x2="202" y2="200" />
+      </g>
+  </g>
+  <text x="50%" y="566" font-family="Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1" fill="rgba(255,255,255,0.55)" text-anchor="middle">INTERLOCKING MAT</text>
+</svg>

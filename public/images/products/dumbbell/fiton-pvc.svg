@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Fiton PVC placeholder">
+  <defs>
+    <linearGradient id="grad-21" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12141a" />
+      <stop offset="100%" stop-color="#1d2029" />
+    </linearGradient>
+    <pattern id="stripes-21" width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="transparent" />
+      <line x1="0" y1="0" x2="0" y2="24" stroke="#ffffff" stroke-opacity="0.03" stroke-width="10" />
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#grad-21)" />
+  <rect width="600" height="600" fill="url(#stripes-21)" />
+  <g transform="translate(150, 130)">
+    <g stroke="#ff5a1f" stroke-opacity="0.9" stroke-width="10" stroke-linecap="round" fill="none">
+        <line x1="70" y1="150" x2="230" y2="150" />
+        <circle cx="55" cy="150" r="34" fill="#ff5a1f" fill-opacity="0.9" stroke="none" />
+        <circle cx="245" cy="150" r="34" fill="#ff5a1f" fill-opacity="0.9" stroke="none" />
+        <circle cx="55" cy="150" r="16" fill="#12141a" stroke="none" />
+        <circle cx="245" cy="150" r="16" fill="#12141a" stroke="none" />
+      </g>
+  </g>
+  <text x="50%" y="566" font-family="Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1" fill="rgba(255,255,255,0.55)" text-anchor="middle">FITON PVC</text>
+</svg>

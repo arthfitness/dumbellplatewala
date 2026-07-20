@@ -1,0 +1,30 @@
+import {
+  Building2,
+  Dumbbell,
+  Factory,
+  Gem,
+  Globe2,
+  Handshake,
+  Landmark,
+  ShieldCheck,
+  Ship,
+  Target,
+  Truck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+
+export const iconMap: Record<string, LucideIcon> = {
+  ShieldCheck,
+  Dumbbell,
+  Target,
+  Factory,
+  Gem,
+  Globe2,
+  Handshake,
+  Building2,
+  Landmark,
+  Users,
+  Truck,
+  Ship,
+};

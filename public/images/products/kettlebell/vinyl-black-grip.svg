@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Vinyl Kettlebell placeholder">
+  <defs>
+    <linearGradient id="grad-32" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12141a" />
+      <stop offset="100%" stop-color="#1d2029" />
+    </linearGradient>
+    <pattern id="stripes-32" width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="transparent" />
+      <line x1="0" y1="0" x2="0" y2="24" stroke="#ffffff" stroke-opacity="0.03" stroke-width="10" />
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#grad-32)" />
+  <rect width="600" height="600" fill="url(#stripes-32)" />
+  <g transform="translate(150, 130)">
+    <g fill="none" stroke="#ff5a1f" stroke-opacity="0.9" stroke-width="10" stroke-linecap="round">
+        <path d="M120 110 a30 34 0 0 1 60 0" />
+        <circle cx="150" cy="175" r="55" fill="#ff5a1f" fill-opacity="0.9" stroke="none" />
+      </g>
+  </g>
+  <text x="50%" y="566" font-family="Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1" fill="rgba(255,255,255,0.55)" text-anchor="middle">VINYL KETTLEBELL</text>
+</svg>
