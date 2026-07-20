@@ -27,6 +27,11 @@ export const metadata: Metadata = {
   },
   description:
     "Arth Fitness is a Delhi-based manufacturer of dumbbells, hex dumbbells, weight plates, rubber mats and kettlebells, serving gyms, dealers and exporters across India.",
+  icons: {
+    icon: [{ url: "/images/logo/favicon.jpeg", type: "image/jpeg" }],
+    shortcut: [{ url: "/images/logo/favicon.jpeg", type: "image/jpeg" }],
+    apple: [{ url: "/images/logo/favicon.jpeg", type: "image/jpeg" }],
+  },
 };
 
 export default function RootLayout({
