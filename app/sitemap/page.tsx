@@ -5,10 +5,12 @@ import SectionHeading from "@/components/shared/SectionHeading";
 import RevealOnScroll from "@/components/shared/RevealOnScroll";
 import ContactInfoBlock from "@/components/shared/ContactInfoBlock";
 import { mainNav, footerLegalNav } from "@/lib/content/nav";
+import { marketCities } from "@/lib/content/market-cities";
 
 export const metadata: Metadata = {
   title: "Sitemap",
   description: "Browse every page on the Arth Fitness website.",
+  alternates: { canonical: "/sitemap" },
 };
 
 export default function SitemapPage() {
@@ -41,6 +43,21 @@ export default function SitemapPage() {
                           >
                             <span aria-hidden>🏋🏽‍♀️</span>
                             {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {item.label === "Market Area" && (
+                    <ul className="ml-9 space-y-1 border-l border-border pl-4">
+                      {marketCities.map((city) => (
+                        <li key={city.slug}>
+                          <Link
+                            href={`/market-area/${city.slug}`}
+                            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-flame-50 hover:text-flame-600"
+                          >
+                            <span aria-hidden>🏋🏽‍♀️</span>
+                            {city.name}
                           </Link>
                         </li>
                       ))}

@@ -19,7 +19,7 @@ export default function WhatSetsUsApart() {
                     alt={item.title}
                     fill
                     className="object-contain p-8 transition-transform duration-500 group-hover:scale-105"
-                    sizes="(min-width: 640px) 33vw, 50vw"
+                    sizes="192px"
                   />
                 </div>
                 <div className="mt-6 px-2">

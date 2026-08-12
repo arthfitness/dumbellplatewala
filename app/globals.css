@@ -93,6 +93,13 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.2em;
 }
 
+/* Task 12: visible keyboard-focus outline on every interactive element (invisible until focused). */
+:focus-visible {
+  outline: 2px solid var(--color-flame-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

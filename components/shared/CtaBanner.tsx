@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import { site } from "@/lib/content/site";
+import { SITE } from "@/lib/site-config";
+import { analytics } from "@/lib/analytics";
 import RevealOnScroll from "./RevealOnScroll";
 
 export default function CtaBanner({
@@ -28,12 +32,16 @@ export default function CtaBanner({
             </Link>
             <a
               href={`tel:${site.phones[0].replace(/\s/g, "")}`}
+              onClick={() => analytics.phoneClick("cta_banner")}
               className="inline-flex items-center gap-2 rounded-full border-2 border-white/70 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:translate-y-0"
             >
               <Phone size={16} />
               {site.phones[0]}
             </a>
           </div>
+          <p className="mt-6 text-xs text-white/70">
+            Manufacturing since {SITE.founded} · GST {SITE.gst} · Pan-India dispatch · Bulk orders welcome
+          </p>
         </RevealOnScroll>
       </div>
     </section>

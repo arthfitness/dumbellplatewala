@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import LegalLayout from "@/components/legal/LegalLayout";
 import { site } from "@/lib/content/site";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  alternates: { canonical: "/privacy-policy" },
+};
 
 export default function PrivacyPolicyPage() {
   return (

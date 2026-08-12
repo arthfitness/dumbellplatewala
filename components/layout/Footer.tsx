@@ -25,6 +25,7 @@ export default function Footer() {
                   alt="ArthFitness"
                   width={992}
                   height={812}
+                  sizes="64px"
                   className="h-full w-full object-contain"
                 />
               </span>
@@ -40,7 +41,7 @@ export default function Footer() {
                   href={href}
                   aria-label={label}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-flame-500 hover:bg-flame-500 hover:text-white"
                 >
                   <Icon size={15} />
@@ -104,7 +105,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <WhatsappIcon size={15} className="shrink-0 text-flame-500" />
-                <a href={site.whatsappLink} target="_blank" rel="noreferrer" className="hover:text-flame-400">
+                <a href={site.whatsappLink} target="_blank" rel="noopener noreferrer" className="hover:text-flame-400">
                   Chat on WhatsApp
                 </a>
               </li>
@@ -116,7 +117,6 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-white/50 sm:flex-row sm:px-6 lg:px-8">
           <p>&copy; {new Date().getFullYear()} {site.legalName}. All Rights Reserved.</p>
-          <p>A recreation built for demonstration purposes only.</p>
         </div>
       </div>
     </footer>

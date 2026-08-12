@@ -8,6 +8,7 @@ export default function SectionHeading({
   align = "center",
   light = false,
   className,
+  as: Heading = "h2",
 }: {
   eyebrow?: string;
   title: string;
@@ -15,6 +16,7 @@ export default function SectionHeading({
   align?: "center" | "left";
   light?: boolean;
   className?: string;
+  as?: "h1" | "h2";
 }) {
   return (
     <RevealOnScroll
@@ -34,14 +36,14 @@ export default function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2
+      <Heading
         className={cn(
           "text-3xl font-semibold uppercase tracking-tight sm:text-4xl",
           light ? "text-white" : "text-ink",
         )}
       >
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p className={cn("mt-4 text-base leading-relaxed", light ? "text-white/70" : "text-muted")}>
           {description}

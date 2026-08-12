@@ -16,7 +16,7 @@ export default function ProductSpecTable({ category }: { category: ProductCatego
                 <div className="group relative aspect-square overflow-hidden rounded-xl border-2 border-border bg-ink">
                   <Image
                     src={line.image}
-                    alt={line.name}
+                    alt={`${line.name} manufactured by Arth Fitness`}
                     fill
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                     sizes="(min-width: 1024px) 280px, 100vw"

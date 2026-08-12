@@ -11,10 +11,16 @@ import ContactInfoBlock from "@/components/shared/ContactInfoBlock";
 import SectionHeading from "@/components/shared/SectionHeading";
 import CtaBanner from "@/components/shared/CtaBanner";
 
+const title = "About Arth Fitness — Gym Equipment Manufacturer Since 1984";
+const description =
+  "Arth Fitness Private Limited is an ISO 9001:2008 certified manufacturer of dumbbells, weight plates, kettlebells and mats, operating from New Delhi since 1984.";
+
 export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Arth Fitness Private Limited is an ISO 9001:2008 certified manufacturer of dumbbells, weight plates, kettlebells and mats, operating from New Delhi since 1984.",
+  title,
+  description,
+  alternates: { canonical: "/about" },
+  openGraph: { title, description, url: "/about" },
+  twitter: { title, description },
 };
 
 export default function AboutPage() {

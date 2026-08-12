@@ -5,21 +5,44 @@ import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import SectionHeading from "@/components/shared/SectionHeading";
 import RevealOnScroll from "@/components/shared/RevealOnScroll";
 import ContactInfoBlock from "@/components/shared/ContactInfoBlock";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { collectionPageSchema } from "@/lib/schema/builders";
+import { SITE } from "@/lib/site-config";
 import { marketCities } from "@/lib/content/market-cities";
 
+const title = "Gym Equipment Supplier Across India — 10+ Cities";
+const description =
+  "Arth Fitness supplies dumbbells, hex dumbbells, weight plates, rubber mats and kettlebells to gyms, dealers and distributors across 10+ major Indian cities from our New Delhi facility.";
+
 export const metadata: Metadata = {
-  title: "Market Area",
-  description: "Arth Fitness supplies dumbbells, weight plates, kettlebells and mats across 21+ cities and regions in India and beyond.",
+  title,
+  description,
+  alternates: { canonical: "/market-area" },
+  openGraph: { title, description, url: "/market-area" },
+  twitter: { title, description },
 };
 
 export default function MarketAreaPage() {
+  const items = marketCities.map((city) => ({
+    name: city.name,
+    url: `${SITE.domain}/market-area/${city.slug}`,
+  }));
+
   return (
     <>
+      <JsonLd
+        data={collectionPageSchema({
+          name: title,
+          description,
+          url: `${SITE.domain}/market-area`,
+          items,
+        })}
+      />
       <Breadcrumbs items={[{ label: "Market Area" }]} />
 
       <section className="bg-surface py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Pan-India Reach" title="Market Area Locations" />
+          <SectionHeading as="h1" eyebrow="Pan-India Reach" title="Fitness Equipment Supplier Across India" />
 
           <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {marketCities.map((city, i) => (

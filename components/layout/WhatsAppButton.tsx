@@ -3,14 +3,16 @@
 import { motion } from "framer-motion";
 import { site } from "@/lib/content/site";
 import { WhatsappIcon } from "@/components/shared/SocialIcons";
+import { analytics } from "@/lib/analytics";
 
 export default function WhatsAppButton() {
   return (
     <motion.a
       href={site.whatsappLink}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
+      onClick={() => analytics.whatsappClick("floating_button")}
       initial={{ opacity: 0, y: 16, scale: 0.8 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       whileHover={{ scale: 1.08 }}

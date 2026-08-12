@@ -31,9 +31,9 @@ export default function AboutSummary() {
           <span className="section-heading-eyebrow text-xs font-semibold uppercase text-flame-600">
             About Arth Fitness
           </span>
-          <h2 className="mt-3 font-heading text-3xl font-semibold uppercase tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-3 font-heading text-3xl font-semibold uppercase tracking-tight text-ink sm:text-4xl">
             {site.tagline}
-          </h2>
+          </h1>
           <p className="mt-5 text-base leading-relaxed text-muted">
             Founded in {site.foundedYear}, Arth Fitness has grown into a trusted manufacturer of
             dumbbells, hex dumbbells, weight plates, rubber mats and kettlebells. Every product is

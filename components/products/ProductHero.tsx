@@ -43,7 +43,7 @@ export default function ProductHero({ category }: { category: ProductCategory })
       >
         <RevealOnScroll>
           <span className="section-heading-eyebrow inline-block rounded-full border border-flame-500/40 bg-flame-500/10 px-4 py-1.5 text-xs font-semibold uppercase text-flame-400">
-            {category.bannerLabel}
+            {category.name}
           </span>
         </RevealOnScroll>
 

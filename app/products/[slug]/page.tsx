@@ -15,9 +15,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const category = getProductCategory(slug);
   if (!category) return {};
+  const url = `/products/${category.slug}`;
   return {
     title: category.heroTitle,
     description: category.intro,
+    alternates: { canonical: url },
+    openGraph: {
+      title: category.heroTitle,
+      description: category.intro,
+      url,
+    },
+    twitter: { title: category.heroTitle, description: category.intro },
   };
 }
 

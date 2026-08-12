@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalLayout from "@/components/legal/LegalLayout";
 import { site } from "@/lib/content/site";
 
-export const metadata: Metadata = { title: "Disclaimer" };
+export const metadata: Metadata = { title: "Disclaimer", alternates: { canonical: "/disclaimer" } };
 
 export default function DisclaimerPage() {
   return (

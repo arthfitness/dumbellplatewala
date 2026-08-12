@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { heroSlides } from "@/lib/content/home";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,9 @@ const AUTOPLAY_MS = 5500;
 
 export default function HeroCarousel() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const paused = hoverPaused || userPaused;
   const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
   const textRefs = useRef<Array<HTMLDivElement | null>>([]);
   const touchStartX = useRef<number | null>(null);
@@ -81,16 +83,19 @@ export default function HeroCarousel() {
 
   return (
     <section
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Featured products"
       className="relative w-full overflow-hidden bg-ink sm:h-[640px] lg:h-[720px]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
       {/* Shared background banner (constant across slides) */}
       <div className="absolute inset-0">
         <Image
-          src="/images/hero/banner-bg.png"
+          src="/images/hero/banner-bg.webp"
           alt=""
           fill
           priority
@@ -112,9 +117,9 @@ export default function HeroCarousel() {
             <span className="h-px w-8 bg-flame-400" aria-hidden />
             {activeSlide.label}
           </span>
-          <h1 className="mt-4 font-heading text-3xl font-bold uppercase leading-[1.1] text-white">
+          <p className="mt-4 font-heading text-3xl font-bold uppercase leading-[1.1] text-white">
             {activeSlide.title}
-          </h1>
+          </p>
           <p className="mt-4 text-base text-white/70">{activeSlide.subtitle}</p>
           <Link
             href={activeSlide.href}
@@ -130,6 +135,7 @@ export default function HeroCarousel() {
             src={activeSlide.image}
             alt={activeSlide.title}
             fill
+            priority={mobileIndex === 0}
             className="object-contain object-center drop-shadow-2xl"
             sizes="90vw"
           />
@@ -161,6 +167,9 @@ export default function HeroCarousel() {
             className="absolute inset-0"
             style={{ opacity: i === 0 ? 1 : 0 }}
             aria-hidden={i !== index}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${heroSlides.length}`}
           >
             <div className="animate-float absolute right-[6%] top-1/2 h-[70%] w-[45%] -translate-y-1/2 lg:right-[10%] lg:w-[38%]">
               <Image
@@ -189,9 +198,9 @@ export default function HeroCarousel() {
                 <span className="h-px w-8 bg-flame-400" aria-hidden />
                 {slide.label}
               </span>
-              <h1 className="mt-5 font-heading text-5xl font-bold uppercase leading-[1.05] text-white lg:text-6xl">
+              <p className="mt-5 font-heading text-5xl font-bold uppercase leading-[1.05] text-white lg:text-6xl">
                 {slide.title}
-              </h1>
+              </p>
               <p className="mt-5 text-lg text-white/70">{slide.subtitle}</p>
               <Link
                 href={slide.href}
@@ -221,19 +230,31 @@ export default function HeroCarousel() {
         <ChevronRight size={20} />
       </button>
 
-      {/* Dots */}
-      <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-2">
-        {heroSlides.map((slide, i) => (
-          <button
-            key={slide.id}
-            aria-label={`Go to slide ${i + 1}`}
-            onClick={() => goTo(i)}
-            className={cn(
-              "h-2 rounded-full transition-all duration-300",
-              i === index ? "w-8 bg-flame-500" : "w-2 bg-white/40 hover:bg-white/70",
-            )}
-          />
-        ))}
+      {/* Dots + pause/play control */}
+      <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
+        <div className="flex items-center gap-2">
+          {heroSlides.map((slide, i) => (
+            <button
+              key={slide.id}
+              aria-label={`Go to slide ${i + 1}`}
+              onClick={() => goTo(i)}
+              className={cn(
+                // before: expands the tap target to ~24px without affecting layout
+                // (absolutely positioned, out of flow) or the dot's own visible size.
+                "relative h-2 rounded-full transition-all duration-300 before:absolute before:-inset-2 before:content-['']",
+                i === index ? "w-8 bg-flame-500" : "w-2 bg-white/40 hover:bg-white/70",
+              )}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
+          onClick={() => setUserPaused((v) => !v)}
+          className="flex h-6 w-6 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-flame-500 hover:text-flame-400"
+        >
+          {userPaused ? <Play size={11} fill="currentColor" /> : <Pause size={11} fill="currentColor" />}
+        </button>
       </div>
     </section>
   );

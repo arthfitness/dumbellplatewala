@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Factory, Gem, Globe2, Handshake } from "lucide-react";
+import { ArrowRight, Factory, Gem, Globe2, Handshake, Truck } from "lucide-react";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import SectionHeading from "@/components/shared/SectionHeading";
 import RevealOnScroll from "@/components/shared/RevealOnScroll";
 import ContactInfoBlock from "@/components/shared/ContactInfoBlock";
 import CtaBanner from "@/components/shared/CtaBanner";
+import FaqList from "@/components/shared/FaqList";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/schema/builders";
 import { getMarketCity, marketCities } from "@/lib/content/market-cities";
 import { productCategories } from "@/lib/content/products";
 
@@ -46,9 +49,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const city = getMarketCity(slug);
   if (!city) return {};
+  const url = `/market-area/${city.slug}`;
+  const title = `Fitness Equipment Supplier in ${city.name} | Arth Fitness`;
+  const description = `Arth Fitness supplies dumbbells, hex dumbbells, weight plates, rubber mats and kettlebells to gyms, dealers and distributors in ${city.name}.`;
   return {
-    title: `Fitness Equipment Supplier in ${city.name}`,
-    description: `Arth Fitness supplies dumbbells, hex dumbbells, weight plates, rubber mats and kettlebells to gyms, dealers and distributors in ${city.name}.`,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url },
+    twitter: { title, description },
   };
 }
 
@@ -56,6 +65,10 @@ export default async function MarketCityPage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const city = getMarketCity(slug);
   if (!city) notFound();
+
+  const nearbyCityDetails = city.nearbyCities
+    .map((s) => getMarketCity(s))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   return (
     <>
@@ -95,6 +108,9 @@ export default async function MarketCityPage({ params }: { params: Promise<{ slu
               consistent quality and reliable lead times, whether you need a single bulk order or
               ongoing supply.
             </p>
+            {city.uniqueIntro && (
+              <p className="mt-4 text-base leading-relaxed text-muted">{city.uniqueIntro}</p>
+            )}
           </RevealOnScroll>
         </div>
       </section>
@@ -112,7 +128,7 @@ export default async function MarketCityPage({ params }: { params: Promise<{ slu
                 >
                   <Image
                     src={category.lines[0].image}
-                    alt={category.name}
+                    alt={`${category.name} supplied to ${city.name}`}
                     fill
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                     sizes="(min-width: 1024px) 18vw, 45vw"
@@ -147,6 +163,27 @@ export default async function MarketCityPage({ params }: { params: Promise<{ slu
               </RevealOnScroll>
             ))}
           </div>
+
+          {(city.transitTime || city.topProducts.length > 0) && (
+            <RevealOnScroll delay={0.15} className="mx-0 mt-10 max-w-2xl text-left">
+              <div className="rounded-2xl border border-border bg-surface-alt p-7">
+                <div className="flex items-center gap-3">
+                  <Truck size={22} className="text-flame-500" />
+                  <h3 className="font-heading text-base font-semibold uppercase tracking-wide text-ink">
+                    Delivery &amp; Logistics to {city.name}
+                  </h3>
+                </div>
+                {city.transitTime && (
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{city.transitTime}</p>
+                )}
+                {city.topProducts.length > 0 && (
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    Most requested from {city.name}: {city.topProducts.join(", ")}.
+                  </p>
+                )}
+              </div>
+            </RevealOnScroll>
+          )}
         </div>
       </section>
 
@@ -158,6 +195,38 @@ export default async function MarketCityPage({ params }: { params: Promise<{ slu
           </div>
         </div>
       </section>
+
+      {city.localFaqs.length > 0 && (
+        <section className="bg-surface py-16 sm:py-20">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <JsonLd data={faqSchema(city.localFaqs)} />
+            <SectionHeading eyebrow="Questions" title={`${city.name} FAQs`} />
+            <div className="mt-10">
+              <FaqList items={city.localFaqs} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {nearbyCityDetails.length > 0 && (
+        <section className={city.localFaqs.length > 0 ? "bg-surface-alt py-16 sm:py-20" : "bg-surface py-16 sm:py-20"}>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading eyebrow="Nearby Markets" title="Other Markets We Serve" />
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              {nearbyCityDetails.map((nearby) => (
+                <Link
+                  key={nearby.slug}
+                  href={`/market-area/${nearby.slug}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-medium text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-flame-500 hover:text-flame-600"
+                >
+                  Fitness equipment supplier in {nearby.name}
+                  <ArrowRight size={14} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <CtaBanner
         title={`Ready to order for ${city.name}?`}

@@ -17,7 +17,7 @@ export const mainNav: NavLink[] = [
   { label: "About Us", href: "/about" },
   {
     label: "Products",
-    href: "/products/dumbbell",
+    href: "/products",
     children: productCategories.map((c) => ({
       label: c.label,
       href: `/products/${c.slug}`,

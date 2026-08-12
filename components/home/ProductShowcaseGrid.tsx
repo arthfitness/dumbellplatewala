@@ -16,7 +16,7 @@ export default function ProductShowcaseGrid() {
               >
                 <Image
                   src={product.image}
-                  alt={product.name}
+                  alt=""
                   fill
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                   sizes="(min-width: 1024px) 22vw, 45vw"

@@ -68,7 +68,7 @@ export default function Header() {
             <a
               href={site.whatsappLink}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-flame-400"
             >
               <WhatsappIcon size={13} /> WhatsApp
@@ -81,7 +81,7 @@ export default function Header() {
                 href={href}
                 aria-label={label}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="transition-colors hover:text-flame-400"
               >
                 <Icon size={14} />
@@ -112,6 +112,7 @@ export default function Header() {
                 width={992}
                 height={812}
                 priority
+                sizes="64px"
                 className="h-full w-full object-contain"
               />
             </span>
@@ -177,7 +178,7 @@ export default function Header() {
             <a
               href={site.paymentLink}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center rounded-full border-2 border-white/25 px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/50 active:translate-y-0"
             >
               Pay Now
@@ -271,7 +272,7 @@ export default function Header() {
                 </a>
                 <div className="flex items-center gap-4 pt-2">
                   {socialLinks.map(({ href, icon: Icon, label }) => (
-                    <a key={label} href={href} aria-label={label} target="_blank" rel="noreferrer">
+                    <a key={label} href={href} aria-label={label} target="_blank" rel="noopener noreferrer">
                       <Icon size={16} />
                     </a>
                   ))}

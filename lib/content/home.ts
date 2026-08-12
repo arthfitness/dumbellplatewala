@@ -5,7 +5,7 @@ export const heroSlides = [
     title: "Hex Dumbbells That Work As Hard As You Do",
     subtitle:
       "Train smarter with our Hex Dumbbells. Tough grip. Solid build. Designed for high-performance workouts and daily commercial use.",
-    image: "/images/hero/hero-hex-dumbbell.png",
+    image: "/images/hero/hero-hex-dumbbell.webp",
     href: "/products/hex-dumbbell",
   },
   {
@@ -14,7 +14,7 @@ export const heroSlides = [
     title: "Grab & Fit Weight Plates For Easy Lifting",
     subtitle:
       "Lift heavy with ease using our Grab & Fit Weight Plates. Smooth handling and secure grip make them perfect for intense training.",
-    image: "/images/hero/hero-weight-plate.png",
+    image: "/images/hero/hero-weight-plate.webp",
     href: "/products/weight-plate",
   },
   {
@@ -23,7 +23,7 @@ export const heroSlides = [
     title: "Kettlebells That Match Your Hustle",
     subtitle:
       "Unleash your strength with bold colours, solid grip, and heavy-duty performance built for the daily grind and serious gains.",
-    image: "/images/hero/hero-kettlebell.png",
+    image: "/images/hero/hero-kettlebell.webp",
     href: "/products/kettlebell",
   },
 ] as const;
@@ -157,10 +157,10 @@ export const faqs = [
 ] as const;
 
 export const brandLogos = [
-  "/images/brands/brand-1.jpeg",
-  "/images/brands/brand-2.jpeg",
-  "/images/brands/brand-3.jpeg",
-  "/images/brands/brand-4.jpeg",
+  { name: "Grab & Fit", image: "/images/brands/brand-1.jpeg" },
+  { name: "Fiton", image: "/images/brands/brand-2.jpeg" },
+  { name: "Torkin", image: "/images/brands/brand-3.jpeg" },
+  { name: "Forever", image: "/images/brands/brand-4.jpeg" },
 ] as const;
 
 export const faqImage = "/images/home/faq-section.png";
