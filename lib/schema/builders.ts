@@ -144,6 +144,36 @@ export function productGroupSchema(args: {
   };
 }
 
+export function articleSchema(args: {
+  headline: string;
+  description: string;
+  url: string;
+  image: string;
+  datePublished: string;
+  dateModified?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: args.headline,
+    description: args.description,
+    image: [args.image],
+    datePublished: args.datePublished,
+    dateModified: args.dateModified ?? args.datePublished,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": args.url },
+    url: args.url,
+  };
+}
+
+/**
+ * Note on FAQPage: Google restricted FAQ rich results to government and
+ * health-authority sites in August 2023, so this will NOT produce a rich
+ * result for this site. It is emitted because it is valid, accurate and
+ * machine-readable for other consumers — not because it earns SERP real
+ * estate. Only attach it to blocks that are genuinely Q&A on the page.
+ */
 export function faqSchema(questions: readonly { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",

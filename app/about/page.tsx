@@ -16,7 +16,8 @@ const description =
   "Arth Fitness Private Limited is an ISO 9001:2008 certified manufacturer of dumbbells, weight plates, kettlebells and mats, operating from New Delhi since 1984.";
 
 export const metadata: Metadata = {
-  title,
+  // absolute: "About Arth Fitness ..." already names the brand; the template would repeat it.
+  title: { absolute: title },
   description,
   alternates: { canonical: "/about" },
   openGraph: { title, description, url: "/about" },

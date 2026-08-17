@@ -24,6 +24,7 @@ export const mainNav: NavLink[] = [
     })),
   },
   { label: "Market Area", href: "/market-area" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
 ];
 

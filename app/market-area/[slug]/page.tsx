@@ -53,7 +53,9 @@ export async function generateMetadata({
   const title = `Fitness Equipment Supplier in ${city.name} | Arth Fitness`;
   const description = `Arth Fitness supplies dumbbells, hex dumbbells, weight plates, rubber mats and kettlebells to gyms, dealers and distributors in ${city.name}.`;
   return {
-    title,
+    // absolute: this title already ends in "| Arth Fitness". Without this the
+    // root "%s | Arth Fitness" template produced "Arth Fitness | Arth Fitness".
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url },
